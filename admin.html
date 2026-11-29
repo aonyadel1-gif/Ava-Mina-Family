@@ -49,6 +49,41 @@ dialog input,dialog select,dialog textarea{width:100%;font:inherit;padding:9px;b
 .dqf label{display:grid;gap:4px;font-weight:600}
 .dqf input,.dqf select,.dqf textarea{width:100%;padding:8px;font:inherit}
 @media(max-width:600px){.dqf{grid-template-columns:1fr}}
+/* ===== شهادات التقدير: شاشة وطباعة ===== */
+.cert-h{margin:6px 0 4px;font-family:'Amiri',serif;color:#1c2b4a}
+.cert-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.cert-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.cert-form input,.cert-form select{padding:10px 12px;border:1px solid #cfc6b0;border-radius:10px;font:inherit;background:#fff;color:#161c2b}
+.cert-btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.cert-wrap{width:100%;overflow:hidden;background:#eee;border-radius:12px}
+.cert-paper{width:1123px;height:794px;transform-origin:top right;direction:rtl;text-align:center}
+.cp-frame{width:100%;height:100%;box-sizing:border-box;background:#fbf7ee;border:14px solid #1c2b4a;padding:10px;position:relative}
+.cp-inner{width:100%;height:100%;box-sizing:border-box;border:3px solid #c9a24a;outline:1px solid #c9a24a;outline-offset:-22px;position:relative;padding:34px 60px 26px;color:#1c2b4a;font-family:'IBM Plex Sans Arabic',sans-serif}
+.cp-logo{position:absolute;top:28px;left:40px;width:112px;height:auto}
+.cp-brand{position:absolute;top:150px;left:40px;width:112px;font-size:11px;letter-spacing:.12em;color:#8a6a2a;font-weight:700;text-align:center}
+.cp-title{font-family:'Aref Ruqaa',serif;font-size:58px;color:#1c2b4a;line-height:1.2;margin-top:6px}
+.cp-sub{font-family:'Amiri',serif;font-size:20px;color:#8a6a2a;letter-spacing:.04em;margin-top:2px}
+.cp-to{font-size:16px;margin-top:16px;color:#5e6474}
+.cp-name{font-family:'Aref Ruqaa',serif;font-size:50px;color:#1c2b4a;margin:4px 0 8px;border-bottom:2px solid #c9a24a;display:inline-block;padding:0 40px 4px;min-width:40%}
+.cp-body{font-size:16px;line-height:2;margin:6px auto;max-width:880px}
+.cp-comp,.cp-ach{font-family:'Amiri',serif;font-size:26px;font-weight:700;color:#8a6a2a;margin:2px 0}
+.cp-sign{position:absolute;left:60px;right:60px;bottom:26px;display:flex;justify-content:space-between;align-items:flex-end}
+.cp-sg{width:260px;display:grid;justify-items:center;gap:2px}
+.cp-space{height:44px}
+.cp-line{width:100%;border-top:1.5px solid #1c2b4a}
+.cp-role{font-weight:700;font-size:16px;margin-top:4px}
+.cp-who{font-size:14px;font-weight:700}
+.cp-who2{font-size:12px;color:#5e6474}
+.cp-date{font-size:14px;color:#5e6474;padding-bottom:6px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body *{visibility:hidden!important}
+  .cert-paper,.cert-paper *{visibility:visible!important}
+  .cert-paper{position:fixed;left:0;top:0;width:297mm;height:210mm;transform:none!important;margin:0}
+  .cp-frame{width:297mm;height:210mm;border-width:0}
+  .cp-inner{outline:none}
+  .no-print{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -76,7 +111,7 @@ function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;r
 var MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var DEPTS=['نظم معلومات الأعمال (BIS)','محاسبة والتمويل دولي (IAF)','الأسواق والمنشآت المالية (FMI)'];
 var YO=['الأولى','الثانية','الثالثة','الرابعة'];
-var TABS=[['over','📊 نظرة عامة'],['bd','🎂 أعياد الميلاد'],['bp','🖼️ بوسترات الأعياد'],['mp','🖼️ بوسترات الأعضاء'],['cs','🧩 أقسام مخصصة'],['yr','🎓 الفرق'],['dp','🏛️ الأقسام'],['fu','🤝 الافتقاد'],['all','👥 كل الأعضاء'],['sg','💡 الاقتراحات'],['pr','🙏 طلبات الصلاة'],['ev','📅 الفعاليات'],['cp','🏆 المسابقات'],['ar','🗂️ الأرشيف'],['pl','🗳️ التصويت'],['ph','📸 الصور بالشهور'],['stf','🛡️ الأمناء'],['dq','🧠 سؤال اليوم'],['lk','🔗 روابط للمشاركة'],['gr','🎓 المتخرجين والسجل'],['set','⚙️ التحكم في الموقع'],['txt','✏️ نصوص الموقع'],['frm','📝 النماذج']];
+var TABS=[['over','📊 نظرة عامة'],['bd','🎂 أعياد الميلاد'],['bp','🖼️ بوسترات الأعياد'],['mp','🖼️ بوسترات الأعضاء'],['cs','🧩 أقسام مخصصة'],['yr','🎓 الفرق'],['dp','🏛️ الأقسام'],['fu','🤝 الافتقاد'],['all','👥 كل الأعضاء'],['sg','💡 الاقتراحات'],['pr','🙏 طلبات الصلاة'],['ev','📅 الفعاليات'],['cp','🏆 المسابقات'],['ar','🗂️ الأرشيف'],['pl','🗳️ التصويت'],['ph','📸 الصور بالشهور'],['stf','🛡️ الأمناء'],['dq','🧠 سؤال اليوم'],['lk','🔗 روابط للمشاركة'],['gr','🎓 المتخرجين والسجل'],['cert','🏅 شهادات التقدير'],['set','⚙️ التحكم في الموقع'],['txt','✏️ نصوص الموقع'],['frm','📝 النماذج']];
 var st={tab:'over',y:'',d:'',mode:'cal',q:'',fy:'',fs:'',fd:30,pf:'new'},notes=[],sugs=[],miss=false,events=[],comps=[],arch=[],prayers=[],miss3=false,polls=[],staffs=[],settings={},miss6=false,miss4=false,qres=[],miss5=false,DL=document.getElementById('dlg');
 function ea(s){return esc(s).replace(/"/g,'&quot;')}
 function greet(m){return 'كل سنة وانت طيب يا '+m.full_name.split(' ')[0]+' ❤️\nربنا يفرّح قلبك ويبارك حياتك ويحفظك قريب منه.\nأسرة آڤا مينا'}
@@ -557,10 +592,11 @@ async function bpCompose(url){
   var bmp=await createImageBitmap(await r.blob());
   var fr=await new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error('ملف الإطار مش موجود (img/birthday-frame.webp)'))};i.src='img/birthday-frame.webp'});
   var c=document.createElement('canvas');c.width=c.height=1000;var x=c.getContext('2d');
-  var cx=508.7,cy=472.7;
+  var cx=508.7,cy=472.7,R=282;
   x.fillStyle='#ece4d1';x.fillRect(0,0,1000,1000);
-  x.save();x.beginPath();x.ellipse(cx,cy,312,286,0,0,Math.PI*2);x.clip();
-  var sc=Math.max(624/bmp.width,572/bmp.height),w=bmp.width*sc,h=bmp.height*sc;
+  // دايرة كاملة، والصورة مقرّبة (cover × 1.35) عشان الوش يملا الدايرة
+  x.save();x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.clip();
+  var sc=Math.max(2*R/bmp.width,2*R/bmp.height)*1.35,w=bmp.width*sc,h=bmp.height*sc;
   x.drawImage(bmp,cx-w/2,cy-h/2,w,h);x.restore();
   x.drawImage(fr,0,0,1000,1000);
   return await new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error('البوستر مش متعمل'))},'image/jpeg',0.92)});
@@ -676,7 +712,59 @@ function grpTab(key,cur,attr){var g=groups(key),ks=Object.keys(g);
 function allTab(){var ys=Object.keys(groups('year'));return '<div class="bar"><input id="q" placeholder="ابحث بالاسم أو الهاتف أو القسم" value="'+esc(st.q)+'"><select id="fy"><option value="">كل الفرق</option>'+ys.map(function(k){var v=groups('year')[k].l;return '<option'+(st.fy===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select><select id="fs"><option value="">كل الحالات</option><option value="new"'+(st.fs==='new'?' selected':'')+'>جديد</option><option value="accepted"'+(st.fs==='accepted'?' selected':'')+'>تم القبول</option></select><button class="g" id="csv">تصدير Excel</button></div><div id="tb">'+tbl(view())+'</div>'}
 function view(){var q=st.q.trim().toLowerCase();return all.filter(function(m){return(!st.fy||m.year===st.fy)&&(!st.fs||m.status===st.fs)&&(!q||[m.full_name,m.phone,m.department,m.section,m.housing_name,m.governorate,m.district,m.village,m.denomination,m.confessor_name].join(' ').toLowerCase().indexOf(q)>-1)})}
 function draw(){ban();$('tabs').innerHTML=TABS.map(function(t){var n=t[0]==='pr'?prayers.filter(function(p){return p.status==='new'}).length:0;return '<button data-tab="'+t[0]+'" class="'+(st.tab===t[0]?'on':'')+'">'+t[1]+(n?'<span class="badge">'+n+'</span>':'')+'</button>'}).join('');
- $('main').innerHTML={over:over,bd:bdTab,bp:bpTab,mp:mpTab,cs:csTab,yr:function(){return grpTab('year',st.y,'y')},dp:function(){return grpTab('department',st.d,'d')},all:allTab,fu:fuTab,sg:sgTab,pr:prTab,ev:evTab,cp:cpTab,ar:arTab,pl:plTab,ph:phTab,stf:stfTab,dq:dqTabAdmin,lk:lkTab,gr:grTab,set:setTab,txt:txtTab,frm:frmTab}[st.tab]();if(window.certAfter)certAfter()}
+/* ===== شهادات التقدير ===== */
+var CERT_LOGO='img/ava-logo.webp';
+function certToday(){return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}
+function certDateAr(v){if(!v)return '';var d=new Date(v+'T12:00:00');return d.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',year:'numeric',month:'long',day:'numeric'})}
+function certVal(id){var el=document.getElementById(id);return el?el.value.trim():''}
+function certPaperHTML(){
+  var name=certVal('cNm')||'اسم المخدوم',comp=certVal('cCp')||'اسم المسابقة',ach=certVal('cAc')||'المركز أو الإنجاز',date=certDateAr(certVal('cDt'));
+  return '<div class="cp-frame"><div class="cp-inner">'
+   +'<img class="cp-logo" src="'+CERT_LOGO+'" alt="Ava Mina Family">'
+   +'<div class="cp-brand" dir="ltr">AVA MINA FAMILY</div>'
+   +'<div class="cp-title">شهادة تقدير</div>'
+   +'<div class="cp-sub">أسرة AVA MINA FAMILY</div>'
+   +'<div class="cp-to">تُمنح إلى:</div>'
+   +'<div class="cp-name">'+esc(name)+'</div>'
+   +'<p class="cp-body">تتقدم أسرة آڤا مينا بخالص الشكر والتقدير والتهنئة إليك، تقديرًا لمجهودك المتميز ومشاركتك المشرفة في مسابقة:</p>'
+   +'<div class="cp-comp">'+esc(comp)+'</div>'
+   +'<p class="cp-body">وحصولك على:</p>'
+   +'<div class="cp-ach">'+esc(ach)+'</div>'
+   +'<p class="cp-body">تقديرًا لاجتهادك وتميزك وروحك الإيجابية.<br>مع أطيب تمنياتنا لك بدوام النجاح والتفوق، ومزيد من التقدم والإنجاز في كل خطواتك القادمة.</p>'
+   +'<div class="cp-sign">'
+     +'<div class="cp-sg"><div class="cp-space"></div><div class="cp-line"></div><div class="cp-role">أمين الأسرة</div></div>'
+     +'<div class="cp-date">'+esc(date)+'</div>'
+     +'<div class="cp-sg"><div class="cp-space"></div><div class="cp-line"></div><div class="cp-role">راعي الأسرة</div><div class="cp-who">أبونا ديفيد وليم</div><div class="cp-who2">كاهن كنيسة مارمينا بالحواويش بالكوثر</div></div>'
+   +'</div>'
+  +'</div></div>'
+}
+function certFit(){var w=document.getElementById('cWrap'),p=document.getElementById('certPaper');if(!w||!p)return;var s=Math.min(1,w.clientWidth/1123);p.style.transform='scale('+s+')';w.style.height=(794*s)+'px'}
+function certUpd(){var p=document.getElementById('certPaper');if(p)p.innerHTML=certPaperHTML();certFit()}
+function certPick(id){var m=(typeof all!=='undefined'?all:[]).find(function(x){return x.id===id});if(m){document.getElementById('cNm').value=m.full_name||'';certUpd()}}
+function certPrint(){window.print()}
+function certReset(){['cNm','cCp','cAc'].forEach(function(i){var e=document.getElementById(i);if(e)e.value=''});var d=document.getElementById('cDt');if(d)d.value=certToday();var sel=document.getElementById('cPick');if(sel)sel.value='';certUpd()}
+function certTab(){
+  var opts=(typeof all!=='undefined'?all:[]).slice().sort(function(a,b){return (a.full_name||'').localeCompare(b.full_name||'','ar')}).map(function(m){return '<option value="'+esc(m.id)+'">'+esc(m.full_name)+'</option>'}).join('');
+  setTimeout(function(){certFit();window.addEventListener('resize',certFit)},0);
+  return '<div class="cert-admin">'
+   +'<h2 class="cert-h no-print">شهادات التقدير</h2>'
+   +'<p class="small muted no-print">كل شهادة مستقلة. التعديل بيظهر في المعاينة فوراً، ومابيأثرش على أي شهادة تانية.</p>'
+   +'<div class="cert-form no-print">'
+     +'<label>اختيار من الأعضاء (اختياري)<select id="cPick" onchange="certPick(this.value)"><option value="">— اكتب الاسم يدوياً —</option>'+opts+'</select></label>'
+     +'<label>اسم المخدوم<input id="cNm" oninput="certUpd()" placeholder="الاسم الكامل"></label>'
+     +'<label>اسم المسابقة<input id="cCp" oninput="certUpd()" placeholder="مثال: مسابقة حفظ الآيات"></label>'
+     +'<label>المركز أو الإنجاز<input id="cAc" oninput="certUpd()" placeholder="مثال: المركز الأول"></label>'
+     +'<label>تاريخ الشهادة<input id="cDt" type="date" value="'+certToday()+'" onchange="certUpd()"></label>'
+   +'</div>'
+   +'<div class="cert-btns no-print">'
+     +'<button class="btn btn-p" type="button" onclick="certPrint()">🖨️ طباعة / تنزيل PDF</button>'
+     +'<button class="btn" type="button" onclick="certReset()">شهادة جديدة</button>'
+   +'</div>'
+   +'<p class="small muted no-print">للتنزيل بصيغة PDF: اضغط الزرار، وفي نافذة الطباعة اختار «حفظ كـ PDF» وخلّي الاتجاه أفقي والحجم A4.</p>'
+   +'<div class="cert-wrap" id="cWrap"><div class="cert-paper" id="certPaper">'+certPaperHTML()+'</div></div>'
+  +'</div>'
+}
+ $('main').innerHTML={over:over,cert:certTab,bd:bdTab,bp:bpTab,mp:mpTab,cs:csTab,yr:function(){return grpTab('year',st.y,'y')},dp:function(){return grpTab('department',st.d,'d')},all:allTab,fu:fuTab,sg:sgTab,pr:prTab,ev:evTab,cp:cpTab,ar:arTab,pl:plTab,ph:phTab,stf:stfTab,dq:dqTabAdmin,lk:lkTab,gr:grTab,set:setTab,txt:txtTab,frm:frmTab}[st.tab]();if(window.certAfter)certAfter()}
 async function boot(){var s=(await sb.auth.getSession()).data.session;window.__me=(s&&s.user&&s.user.email)||'';$('login').hidden=!!s;$('app').hidden=!s;if(s)load()}
 async function load(){var r=await sb.from('members').select('*').order('created_at',{ascending:false}).limit(1000);
  if(r.error){$('main').innerHTML='<p class="em">تعذر تحميل البيانات: '+esc(r.error.message)+'</p>';return}
